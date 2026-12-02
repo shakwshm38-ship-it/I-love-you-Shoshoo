@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساحة خاصة ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #14161f;
+            --accent: #ff4d8d;
+            --accent-glow: rgba(255, 77, 141, 0.4);
+            --secondary: #8a2be2;
+            --text-main: #ffffff;
+            --text-muted: #a0a5b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 77, 141, 0.12), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(138, 43, 226, 0.12), transparent 35%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 32px 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 77, 141, 0.1);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            box-shadow: 0 0 10px var(--accent-glow);
+            transition: width 0.4s ease;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .shake {
+            animation: shake 0.35s ease;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: rgba(255, 77, 141, 0.15);
+            color: var(--accent);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 77, 141, 0.3);
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        p.sub {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 14px 16px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            margin-bottom: 18px;
+        }
+
+        textarea {
+            min-height: 115px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .option-btn:hover {
+            background: rgba(255, 77, 141, 0.1);
+            border-color: rgba(255, 77, 141, 0.5);
+        }
+
+        .option-btn.selected {
+            background: rgba(255, 77, 141, 0.2);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(255, 77, 141, 0.25);
+        }
+
+        .custom-mood-box {
+            display: none;
+            margin-top: 8px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), #d6336c);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px var(--accent-glow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 77, 141, 0.55);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            font-size: 0.88rem;
+            margin-top: -10px;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        .heart-floating {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 3s ease-in forwards;
+            z-index: 999;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.6); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainCard">
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- شاشة البداية: تسجيل الاسم -->
+    <div class="step active" id="step0">
+        <span class="step-badge">أهلاً بك ✨</span>
+        <h2>قبل ما نبدأ.. سجلي اسمك هنا</h2>
+        <p class="sub">هذا المكان مسوى لك مخصوص، خذي راحتك في كل كلمة.</p>
+        <input type="text" id="userName" placeholder="اكتبي اسمك هنا..." autocomplete="off">
+        <div class="error-msg" id="err0">اكتبي اسمك أول عشان نبدأ ❤️</div>
+        <button class="btn-primary" id="startBtn" onclick="startQuiz()">دخول</button>
+    </div>
+
+    <!-- السؤال 1 -->
+    <div class="step" id="step1">
+        <span class="step-badge">سؤال 1 من 5</span>
+        <h2>كيف مزاجك الآن؟</h2>
+        <div class="options-grid">
+            <button class="option-btn" onclick="selectMood(this, 'حلو 😊')">
+                <span>حلو 😊</span>
+            </button>
+            <button class="option-btn" onclick="selectMood(this, 'عادي 😐')">
+                <span>عادي 😐</span>
+            </button>
+            <button class="option-btn" onclick="selectMood(this, 'سيء 😔')">
+                <span>سيء 😔</span>
+            </button>
+            <button class="option-btn" onclick="selectMood(this, 'other')">
+                <span>إجابة مختلفة ✍️</span>
+            </button>
+        </div>
+        <div class="custom-mood-box" id="customMoodBox">
+            <textarea id="customMoodText" placeholder="اكتبي لي كيف مزاجك أو وش تحسين فيه..."></textarea>
+        </div>
+        <div class="error-msg" id="err1">اختاري إجابة أو اكتبي شعورك قبل ما تكملين</div>
+        <button class="btn-primary" onclick="nextStep(1)">التالي</button>
+    </div>
+
+    <!-- السؤال 2 -->
+    <div class="step" id="step2">
+        <span class="step-badge">سؤال 2 من 5</span>
+        <h2>هل المواقع هذي اللي أسويها لك تفرحك حتى لو شوي؟</h2>
+        <textarea id="ans2" placeholder="اكتبي إجابتك هنا بكل صراحة..."></textarea>
+        <div class="error-msg" id="err2">اكتبي لو كلمة بسيطة قبل ما تكملين</div>
+        <button class="btn-primary" onclick="nextStep(2)">التالي</button>
+    </div>
+
+    <!-- السؤال 3 -->
+    <div class="step" id="step3">
+        <span class="step-badge">سؤال 3 من 5</span>
+        <h2>هل في شيء تتمني إني أفهمه منك توضيح (مثل شيء يضايقك أنا أسويه بدون قصد)؟</h2>
+        <textarea id="ans3" placeholder="قولي لي أي شيء في خاطرك بدون أي تردد..."></textarea>
+        <div class="error-msg" id="err3">اكتبي إجابتك هنا (حتى لو كان لا، اكتبي لا)</div>
+        <button class="btn-primary" onclick="nextStep(3)">التالي</button>
+    </div>
+
+    <!-- السؤال 4 -->
+    <div class="step" id="step4">
+        <span class="step-badge">سؤال 4 من 5</span>
+        <h2>إيش أكثر كلمة تحبي تسمعيها مني؟</h2>
+        <textarea id="ans4" placeholder="اكتبي الكلمة أو الجملة هنا..."></textarea>
+        <div class="error-msg" id="err4">لا تخلين الفراغ فاضي ✨</div>
+        <button class="btn-primary" onclick="nextStep(4)">التالي</button>
+    </div>
+
+    <!-- السؤال 5 -->
+    <div class="step" id="step5">
+        <span class="step-badge">سؤال 5 من 5 (الأخير)</span>
+        <h2>بكل حقيقة.. هل الشيء اللي قبل شوي سويته إني أرسلت لك كثير متى تصحي وكذا ووحشتيني أزعجك ولا ضايقك بكل صراحة؟<br><span style="font-size: 0.92rem; color: var(--accent);">(تراني من جد أتكلم وقتها والله مو مزح)</span></h2>
+        <textarea id="ans5" placeholder="اكتبي لي الحقيقة كاملة هنا..."></textarea>
+        <div class="error-msg" id="err5">يهمني أعرف رأيك بكل صراحة، اكتبي هنا</div>
+        <button class="btn-primary" id="submitBtn" onclick="submitAll()">إرسال الإجابات ❤️</button>
+    </div>
+
+    <!-- شاشة النهاية -->
+    <div class="step" id="stepDone" style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 3.5rem; margin-bottom: 12px;">💌</div>
+        <h2>وصلني كلامك كامل!</h2>
+        <p class="sub">شكراً من القلب على صراحتك ووقتك، كل كلمة كتبتيها تهمني كثير.</p>
+    </div>
+</div>
+
+<script>
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1575938495174942846/fqKYZLc7Gh8L4zULl7KZ1zRXdnMiWfjlhpPqLATy2tKuomqRLBR7qNNQLGV-Ll4t15zC";
+
+    let userData = {
+        name: "",
+        q1: "",
+        q2: "",
+        q3: "",
+        q4: "",
+        q5: ""
+    };
+
+    let selectedMoodType = "";
+
+    function shakeCard() {
+        const card = document.getElementById("mainCard");
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+    }
+
+    function showStep(stepId) {
+        document.querySelectorAll(".step").forEach(el => el.classList.remove("active"));
+        document.getElementById(stepId).classList.add("active");
+    }
+
+    function updateProgress(stepNum) {
+        const bar = document.getElementById("progressBar");
+        const fill = document.getElementById("progressFill");
+        if (stepNum >= 1 && stepNum <= 5) {
+            bar.style.display = "block";
+            fill.style.width = ((stepNum / 5) * 100) + "%";
+        } else {
+            bar.style.display = "none";
+        }
+    }
+
+    async function sendWebhook(payload) {
+        try {
+            await fetch(WEBHOOK_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+        } catch (e) {
+            console.error("Webhook error:", e);
+        }
+    }
+
+    async function startQuiz() {
+        const nameInput = document.getElementById("userName").value.trim();
+        const err = document.getElementById("err0");
+        const btn = document.getElementById("startBtn");
+
+        if (!nameInput) {
+            err.style.display = "block";
+            shakeCard();
+            return;
+        }
+
+        err.style.display = "none";
+        userData.name = nameInput;
+        btn.disabled = true;
+        btn.innerText = "جاري الدخول...";
+
+        const now = new Date().toLocaleString("ar-SA");
+        await sendWebhook({
+            embeds: [{
+                title: "🔔 تنبيه دخول للموقع!",
+                color: 16731533,
+                fields: [
+                    { name: "الاسم المسجل", value: `**${userData.name}**`, inline: true },
+                    { name: "وقت الدخول", value: now, inline: true }
+                ],
+                footer: { text: "بدأت الآن في قراءة الأسئلة..." }
+            }]
+        });
+
+        btn.disabled = false;
+        btn.innerText = "دخول";
+        updateProgress(1);
+        showStep("step1");
+    }
+
+    function selectMood(btnElement, value) {
+        document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+        btnElement.classList.add("selected");
+        selectedMoodType = value;
+
+        const customBox = document.getElementById("customMoodBox");
+        if (value === "other") {
+            customBox.style.display = "block";
+        } else {
+            customBox.style.display = "none";
+            userData.q1 = value;
+        }
+    }
+
+    function nextStep(current) {
+        if (current === 1) {
+            const err = document.getElementById("err1");
+            if (!selectedMoodType) {
+                err.style.display = "block";
+                shakeCard();
+                return;
+            }
+            if (selectedMoodType === "other") {
+                const customText = document.getElementById("customMoodText").value.trim();
+                if (!customText) {
+                    err.style.display = "block";
+                    shakeCard();
+                    return;
+                }
+                userData.q1 = `إجابة مختلفة: ${customText}`;
+            }
+            err.style.display = "none";
+            updateProgress(2);
+            showStep("step2");
+        } 
+        else if (current === 2) {
+            const val = document.getElementById("ans2").value.trim();
+            const err = document.getElementById("err2");
+            if (!val) { err.style.display = "block"; shakeCard(); return; }
+            err.style.display = "none";
+            userData.q2 = val;
+            updateProgress(3);
+            showStep("step3");
+        } 
+        else if (current === 3) {
+            const val = document.getElementById("ans3").value.trim();
+            const err = document.getElementById("err3");
+            if (!val) { err.style.display = "block"; shakeCard(); return; }
+            err.style.display = "none";
+            userData.q3 = val;
+            updateProgress(4);
+            showStep("step4");
+        } 
+        else if (current === 4) {
+            const val = document.getElementById("ans4").value.trim();
+            const err = document.getElementById("err4");
+            if (!val) { err.style.display = "block"; shakeCard(); return; }
+            err.style.display = "none";
+            userData.q4 = val;
+            updateProgress(5);
+            showStep("step5");
+        }
+    }
+
+    async function submitAll() {
+        const val5 = document.getElementById("ans5").value.trim();
+        const err = document.getElementById("err5");
+        const btn = document.getElementById("submitBtn");
+
+        if (!val5) {
+            err.style.display = "block";
+            shakeCard();
+            return;
+        }
+
+        err.style.display = "none";
+        userData.q5 = val5;
+        btn.disabled = true;
+        btn.innerText = "جاري الإرسال...";
+
+        await sendWebhook({
+            embeds: [{
+                title: `💌 إجابات جديدة من: ${userData.name}`,
+                color: 9055202,
+                fields: [
+                    { name: "1️⃣ كيف مزاجك الآن؟", value: userData.q1 },
+                    { name: "2️⃣ هل المواقع هذي تفرحك حتى لو شوي؟", value: userData.q2 },
+                    { name: "3️⃣ شيء تتمني أفهمه أو توضيح؟", value: userData.q3 },
+                    { name: "4️⃣ أكثر كلمة تحبي تسمعيها مني؟", value: userData.q4 },
+                    { name: "5️⃣ صراحتك بخصوص رسائلي الكثيرة (متى تصحي / وحشتيني)؟", value: userData.q5 }
+                ],
+                timestamp: new Date().toISOString()
+            }]
+        });
+
+        updateProgress(0);
+        showStep("stepDone");
+        spawnHearts();
+    }
+
+    function spawnHearts() {
+        const emojis = ["❤️", "✨", "💖", "🌸"];
+        for (let i = 0; i < 25; i++) {
+            setTimeout(() => {
+                const heart = document.createElement("div");
+                heart.className = "heart-floating";
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.bottom = "-20px";
+                heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, i * 120);
+        }
+    }
+</script>
+
+</body>
+</html>
